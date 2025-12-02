@@ -7,7 +7,7 @@ date: "2025-11-13"
 Necesitamos primero subir y cargar las librerías necesarias
 
 ```{r}
- library("dplyr")
+library("dplyr")
 library("ggplot2")
 library("tidyverse")
 library("tidyr")
@@ -17,7 +17,7 @@ library("showtext")
 Se sube la base de datos
 
 ```{r}
-viki_plataforma <- read_csv("titles.csv")
+viki_plataforma <- read_csv("../data/titles.csv")
 ```
 
 Limpiamos la base de datos, eliminando las columnas que no se van a utilizar
@@ -104,10 +104,7 @@ ggplot(viki_final,
        aes(x = tmdb_score,
            y = reorder(title, tmdb_score),
            fill = genres)) +
-  
-  # BARRAS
   geom_col() +
-  
   # Texto dentro de la barra
   geom_text(
     aes(
@@ -118,18 +115,14 @@ ggplot(viki_final,
     size = 4,
     hjust = 1.1               
   ) +
-  
-  # COLORES MANUALES
   scale_fill_manual(values = colores_generos) +
-  
-  #títulos de las variables y gráfico
-  
+  scale_x_continuous(limits = c(0,10)) +
   labs(
     title = "2016: LOS K-DRAMAS DE ORO",
     x = "RANKING TMDB", 
-    y = NULL
+    y = NULL,
+    fill = "Género:"
   ) +
-  
   theme_minimal(base_family = "poppins") +
   theme(
     plot.title = element_text(size = 22, face = "bold", color = "#8B0A50"),
@@ -143,6 +136,5 @@ ggplot(viki_final,
       axis.line = element_blank(),         # sin líneas del eje
       axis.ticks = element_blank(),        # sin ticks
   ) 
-  
- coord_flip()
+
 ```
